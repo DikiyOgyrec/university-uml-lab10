@@ -1,47 +1,29 @@
 package edu.university;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
-public final class Research implements Scholar {
-    private final Employee person;
+public final class Research implements Printable {
+    private final Person person;
     private final String field;
     private final List<Institute> institutes;
-    private final Engagement workload;
+    private final List<Participation> participations;
 
-    public Research(Employee person, String field, List<Institute> institutes, Engagement workload) {
+    public Research(Person person, String field, List<Institute> institutes, List<Participation> participations) {
         this.person = person;
         this.field = field;
         this.institutes = List.copyOf(institutes);
-        this.workload = workload;
-    }
-
-    @Override
-    public boolean matches(String code) {
-        return this.person.matches(code);
-    }
-
-    @Override
-    public Scholar participate(Project project, int hours) {
-        return new Research(this.person, this.field, this.institutes, this.workload.participate(project, hours));
-    }
-
-    @Override
-    public Scholar teach(Course course) {
-        return new Research(this.person, this.field, this.institutes, this.workload.teach(course));
-    }
-
-    @Override
-    public boolean contains(String code) {
-        return this.workload.contains(code);
+        this.participations = List.copyOf(participations);
     }
 
     @Override
     public String render() {
-        return this.person.render() + "\nОбласть: " + this.field
+        String identity = this.person.render();
+        String projects = this.participations.isEmpty()
+            ? "Проекты отсутствуют"
+            : this.participations.stream().map(Participation::render).collect(Collectors.joining("\n"));
+        return identity + "\nОбласть: " + this.field
             + "\nКафедры: " + this.institutes.stream().map(Institute::render).collect(Collectors.joining("; "))
-            + "\n" + this.workload.render();
+            + "\n" + projects;
     }
 }

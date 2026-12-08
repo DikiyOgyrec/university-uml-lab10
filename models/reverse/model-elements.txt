@@ -1,0 +1,24 @@
+Course
+  Course
+  render
+Faculty
+  Faculty
+  render
+Institute
+  Institute
+  render
+Participation
+  Participation
+  render
+Person
+  Person
+  render
+Project
+  Project
+  render
+Research
+  Research
+  render
+University
+  University
+  render

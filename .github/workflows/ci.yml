@@ -16,9 +16,14 @@ jobs:
         run: mvn --batch-mode verify
       - name: Run the university scenario
         run: |
-          printf 'project|Исследование Ω|2026-01-01|2027-01-01|120\ncourse|CS-10|UML-моделирование|4\nshow\nstop\n' | java -cp target/classes edu.university.Application > target/demo.txt
-          grep -F 'Исследование Ω' target/demo.txt
+          jshell --execution local --class-path target/classes scripts/demo.jsh > target/demo.txt
+          grep -F 'Цифровой университет Ω' target/demo.txt
+          grep -F 'Проекты отсутствуют' target/demo.txt
           grep -F 'UML-моделирование' target/demo.txt
+      - name: Compile generated skeletons
+        run: |
+          mkdir -p target/generated
+          javac -encoding UTF-8 -d target/generated generated/edu/university/*.java
       - name: Check laboratory artifacts
         run: |
           test -s models/university.vpp
@@ -30,3 +35,6 @@ jobs:
           test -s screenshots/execution.jpg
           test -s screenshots/generation.png
           test -s generated/edu/university/University.java
+          test -s models/reverse/university.vpp
+          test -s models/reverse/classes.png
+          test "$(grep -rl 'public final class' src/main/java | wc -l)" -eq 8

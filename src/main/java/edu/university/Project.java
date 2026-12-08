@@ -3,7 +3,6 @@ package edu.university;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public final class Project implements Printable {
     private final String name;

@@ -1,49 +1,28 @@
 package edu.university;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
-public final class University implements Campus {
+public final class University implements Printable {
     private final String name;
     private final List<Faculty> faculties;
-    private final List<Scholar> employees;
+    private final List<Research> employees;
+    private final List<Course> courses;
 
-    public University(String name, List<Faculty> faculties, List<Scholar> employees) {
+    public University(String name, List<Faculty> faculties, List<Research> employees, List<Course> courses) {
         this.name = name;
         this.faculties = List.copyOf(faculties);
         this.employees = List.copyOf(employees);
-    }
-
-    @Override
-    public Campus participate(String code, Project project, int hours) {
-        if (this.employees.stream().noneMatch(employee -> employee.matches(code))) {
-            throw new IllegalArgumentException("Unknown scientific employee [code=" + code + "]");
-        }
-        return new University(this.name, this.faculties, this.employees.stream()
-            .map(employee -> employee.matches(code) ? employee.participate(project, hours) : employee).toList());
-    }
-
-    @Override
-    public Campus teach(String code, Course course) {
-        if (this.employees.stream().noneMatch(employee -> employee.matches(code))) {
-            throw new IllegalArgumentException("Unknown scientific employee [code=" + code + "]");
-        }
-        return new University(this.name, this.faculties, this.employees.stream()
-            .map(employee -> employee.matches(code) ? employee.teach(course) : employee).toList());
-    }
-
-    @Override
-    public boolean contains(String code) {
-        return this.employees.stream().anyMatch(employee -> employee.contains(code));
+        this.courses = List.copyOf(courses);
     }
 
     @Override
     public String render() {
-        return this.name + "\nНаучных сотрудников: " + this.employees.size() + "\n"
+        return this.name + "\n"
             + this.faculties.stream().map(Faculty::render).collect(Collectors.joining("\n"))
             + "\n--- Научно-педагогический состав ---\n"
-            + this.employees.stream().map(Scholar::render).collect(Collectors.joining("\n\n"));
+            + this.employees.stream().map(Research::render).collect(Collectors.joining("\n\n"))
+            + "\n--- Курсы ---\n"
+            + this.courses.stream().map(Course::render).collect(Collectors.joining("\n"));
     }
 }

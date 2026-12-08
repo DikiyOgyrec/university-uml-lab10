@@ -2,24 +2,13 @@ package edu.university;
 
 import java.util.List;
 
-public final class University implements Campus {
+public final class University implements Printable {
 	private final String name;
 	private final java.util.Vector<Faculty> faculties;
-	private final java.util.Vector<Scholar> employees;
+	private final java.util.Vector<Research> employees;
+	private final java.util.Vector<Course> courses;
 
-	public University(String name, java.util.List<Faculty> faculties, java.util.List<Scholar> employees) {
-		throw new UnsupportedOperationException();
-	}
-
-	public Campus participate(String code, Project project, int hours) {
-		throw new UnsupportedOperationException();
-	}
-
-	public Campus teach(String code, Course course) {
-		throw new UnsupportedOperationException();
-	}
-
-	public boolean contains(String code) {
+	public University(String name, java.util.List<Faculty> faculties, java.util.List<Research> employees, java.util.List<Course> courses) {
 		throw new UnsupportedOperationException();
 	}
 

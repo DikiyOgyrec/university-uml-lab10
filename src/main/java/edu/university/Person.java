@@ -3,9 +3,8 @@ package edu.university;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
-public final class Person implements Employee {
+public final class Person implements Printable {
     private final String code;
     private final String name;
     private final String email;
@@ -14,11 +13,6 @@ public final class Person implements Employee {
         this.code = code;
         this.name = name;
         this.email = email;
-    }
-
-    @Override
-    public boolean matches(String code) {
-        return this.code.equals(code);
     }
 
     @Override
